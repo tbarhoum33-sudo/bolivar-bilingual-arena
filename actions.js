@@ -437,6 +437,7 @@
     hudStreak: document.getElementById("hud-streak"),
     hudScore: document.getElementById("hud-score"),
     soundToggle: document.getElementById("sound-toggle"),
+    soundLabel: document.getElementById("sound-label"),
     abortBtn: document.getElementById("abort-btn"),
     timerFill: document.getElementById("timer-fill"),
     timerText: document.getElementById("timer-text"),
@@ -462,39 +463,145 @@
 
   let audioCtx = null;
 
-  function playTone(type) {
+  function getAudioContext() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return null;
+    if (!audioCtx) {
+      audioCtx = new AudioContextClass();
+    }
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+    return audioCtx;
+  }
+
+  function scheduleNote(ctx, { freq, endFreq, type = "sine", startOffset = 0, duration = 0.16, peakGain = 0.08 }) {
+    const startTime = ctx.currentTime + startOffset;
+    const endTime = startTime + duration;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, startTime);
+    if (endFreq && endFreq !== freq) {
+      osc.frequency.exponentialRampToValueAtTime(endFreq, endTime);
+    }
+
+    gain.gain.setValueAtTime(0.0001, startTime);
+    gain.gain.linearRampToValueAtTime(peakGain, startTime + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, endTime);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(startTime);
+    osc.stop(endTime + 0.01);
+  }
+
+  function playTone(type, streakLevel = 1) {
     if (!state.soundEnabled) return;
     try {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-      if (!audioCtx) {
-        audioCtx = new AudioContextClass();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
+      const ctx = getAudioContext();
+      if (!ctx) return;
 
       if (type === "correct") {
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(523.25, now);
-        osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
-        gain.gain.setValueAtTime(0.08, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-        osc.start(now);
-        osc.stop(now + 0.22);
-      } else {
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(240, now);
-        osc.frequency.exponentialRampToValueAtTime(150, now + 0.2);
-        gain.gain.setValueAtTime(0.09, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-        osc.start(now);
-        osc.stop(now + 0.24);
+        // Dynamic pitch scales up gently with active streak
+        const streakLift = Math.min(Math.max(streakLevel - 1, 0), 6) * 28;
+        scheduleNote(ctx, {
+          freq: 523.25 + streakLift,
+          endFreq: 659.25 + streakLift,
+          type: "sine",
+          startOffset: 0,
+          duration: 0.11,
+          peakGain: 0.08
+        });
+        scheduleNote(ctx, {
+          freq: 783.99 + streakLift,
+          endFreq: 987.77 + streakLift,
+          type: "triangle",
+          startOffset: 0.09,
+          duration: 0.18,
+          peakGain: 0.075
+        });
+        return;
+      }
+
+      if (type === "wrong") {
+        scheduleNote(ctx, {
+          freq: 260,
+          endFreq: 195,
+          type: "sawtooth",
+          startOffset: 0,
+          duration: 0.13,
+          peakGain: 0.06
+        });
+        scheduleNote(ctx, {
+          freq: 185,
+          endFreq: 125,
+          type: "triangle",
+          startOffset: 0.12,
+          duration: 0.2,
+          peakGain: 0.08
+        });
+        return;
+      }
+
+      if (type === "timeout") {
+        // Distinct 3-pulse urgent clock-out tone
+        scheduleNote(ctx, {
+          freq: 660,
+          endFreq: 620,
+          type: "square",
+          startOffset: 0,
+          duration: 0.08,
+          peakGain: 0.045
+        });
+        scheduleNote(ctx, {
+          freq: 520,
+          endFreq: 480,
+          type: "square",
+          startOffset: 0.1,
+          duration: 0.08,
+          peakGain: 0.045
+        });
+        scheduleNote(ctx, {
+          freq: 350,
+          endFreq: 180,
+          type: "sawtooth",
+          startOffset: 0.21,
+          duration: 0.24,
+          peakGain: 0.065
+        });
+        return;
+      }
+
+      if (type === "victory") {
+        // Celebratory C-major arpeggio fanfare
+        const notes = [
+          { freq: 523.25, startOffset: 0, duration: 0.12 },
+          { freq: 659.25, startOffset: 0.1, duration: 0.12 },
+          { freq: 783.99, startOffset: 0.2, duration: 0.13 },
+          { freq: 1046.5, startOffset: 0.31, duration: 0.36 }
+        ];
+        notes.forEach((n, idx) => {
+          scheduleNote(ctx, {
+            freq: n.freq,
+            type: idx === notes.length - 1 ? "triangle" : "sine",
+            startOffset: n.startOffset,
+            duration: n.duration,
+            peakGain: idx === notes.length - 1 ? 0.095 : 0.075
+          });
+        });
+        return;
+      }
+
+      if (type === "finish") {
+        scheduleNote(ctx, { freq: 392, startOffset: 0, duration: 0.14, peakGain: 0.06 });
+        scheduleNote(ctx, { freq: 440, startOffset: 0.13, duration: 0.2, peakGain: 0.06 });
+        return;
+      }
+
+      if (type === "toggleOn") {
+        scheduleNote(ctx, { freq: 660, endFreq: 880, type: "sine", startOffset: 0, duration: 0.09, peakGain: 0.05 });
       }
     } catch (_err) {
       // Ignore audio restrictions silently
@@ -649,7 +756,7 @@
       const earned = BASE_POINTS + (state.streak - 1) * STREAK_BONUS;
       state.score += earned;
       updateHud();
-      playTone("correct");
+      playTone("correct", state.streak);
       showFeedback(
         true,
         `✓ ¡Correcto! +${earned} pts`,
@@ -677,7 +784,7 @@
 
     revealOptions(payload.correct, null);
     updateHud();
-    playTone("wrong");
+    playTone("timeout");
     showFeedback(
       false,
       `⏱️ ¡Tiempo agotado! · Respuesta: ${payload.correct}`,
@@ -703,6 +810,7 @@
     els.resultMessage.textContent = summary.message;
 
     showScreen(els.resultsScreen);
+    playTone(state.correctCount >= Math.ceil(total / 2) ? "victory" : "finish");
   }
 
   function nextQuestion() {
@@ -751,7 +859,17 @@
   els.soundToggle.addEventListener("click", () => {
     state.soundEnabled = !state.soundEnabled;
     els.soundToggle.setAttribute("aria-pressed", String(state.soundEnabled));
-    els.soundToggle.textContent = state.soundEnabled ? "🔊" : "🔇";
+    els.soundToggle.setAttribute(
+      "aria-label",
+      state.soundEnabled ? "Desactivar efectos de sonido" : "Activar efectos de sonido"
+    );
+    els.soundToggle.classList.toggle("is-muted", !state.soundEnabled);
+    if (els.soundLabel) {
+      els.soundLabel.textContent = state.soundEnabled ? "Sonido: ON" : "Sonido: OFF";
+    }
+    if (state.soundEnabled) {
+      playTone("toggleOn");
+    }
   });
 
   document.addEventListener("keydown", (event) => {

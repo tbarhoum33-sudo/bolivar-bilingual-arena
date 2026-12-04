@@ -95,6 +95,90 @@ body {
   max-width: 800px;
 }
 
+/* Global top bar */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+}
+
+.top-bar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+}
+
+.top-bar__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--neon-cyan);
+  box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.sound-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 240, 255, 0.42);
+  background: rgba(0, 240, 255, 0.1);
+  color: var(--neon-cyan);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.14);
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.sound-btn:hover,
+.sound-btn:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+  outline: none;
+}
+
+.sound-btn .sound-icon--off {
+  display: none;
+}
+
+.sound-btn.is-muted {
+  border-color: rgba(148, 163, 184, 0.35);
+  background: rgba(148, 163, 184, 0.1);
+  color: var(--text-muted);
+  box-shadow: none;
+}
+
+.sound-btn.is-muted:hover,
+.sound-btn.is-muted:focus-visible {
+  border-color: var(--neon-red);
+  color: #ff8aa8;
+}
+
+.sound-btn.is-muted .sound-icon--on {
+  display: none;
+}
+
+.sound-btn.is-muted .sound-icon--off {
+  display: block;
+}
+
 .screen[hidden] {
   display: none !important;
 }
@@ -757,6 +841,19 @@ kbd {
 
 /* Mobile responsiveness */
 @media (max-width: 640px) {
+  .top-bar {
+    padding: 8px 12px;
+  }
+
+  .top-bar__brand {
+    font-size: 0.82rem;
+  }
+
+  .sound-btn {
+    padding: 6px 11px;
+    font-size: 0.78rem;
+  }
+
   .hero-panel,
   .results-panel {
     padding: 26px 18px;
