@@ -13,75 +13,98 @@
   <div class="bg-glow bg-glow--violet" aria-hidden="true"></div>
 
   <main class="arena-shell">
-    <header class="top-bar" aria-label="Barra superior">
+    <header class="top-bar" id="top-bar" aria-label="Barra superior">
       <div class="top-bar__brand">
         <span class="top-bar__dot" aria-hidden="true"></span>
         <span>Bolívar Bilingual Arena</span>
       </div>
-      <button
-        type="button"
-        id="sound-toggle"
-        class="sound-btn"
-        aria-pressed="true"
-        aria-label="Desactivar efectos de sonido"
-        title="Encender o apagar efectos de sonido"
-      >
-        <svg class="sound-icon sound-icon--on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-        </svg>
-        <svg class="sound-icon sound-icon--off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <line x1="23" y1="9" x2="17" y2="15"></line>
-          <line x1="17" y1="9" x2="23" y2="15"></line>
-        </svg>
-        <span id="sound-label" class="sound-btn__label">Sonido: ON</span>
-      </button>
+      <div class="top-bar__controls">
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="Selector de idioma">
+          <button
+            type="button"
+            class="lang-btn is-active"
+            data-lang="es"
+            aria-pressed="true"
+            title="Cambiar interfaz a Español"
+          >
+            ES
+          </button>
+          <button
+            type="button"
+            class="lang-btn"
+            data-lang="en"
+            aria-pressed="false"
+            title="Switch interface to English"
+          >
+            EN
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="sound-toggle"
+          class="sound-btn"
+          aria-pressed="true"
+          aria-label="Desactivar efectos de sonido"
+          title="Encender o apagar efectos de sonido"
+        >
+          <svg class="sound-icon sound-icon--on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="sound-icon sound-icon--off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <span id="sound-label" class="sound-btn__label">Sonido: ON</span>
+        </button>
+      </div>
     </header>
 
     <!-- Start Menu Screen -->
     <section id="start-screen" class="screen is-active" aria-labelledby="arena-title">
       <div class="panel hero-panel">
-        <span class="pill pill--accent">High School · Idioms &amp; Vocabulario Académico</span>
+        <span id="hero-badge" class="pill pill--accent">High School · Idioms &amp; Vocabulario Académico</span>
         <h1 id="arena-title" class="hero-title">
           Bolívar <span class="neon-text">Bilingual Arena</span>
         </h1>
-        <p class="hero-subtitle">
+        <p id="hero-subtitle" class="hero-subtitle">
           Pon a prueba tu dominio bilingüe con 12 desafíos cronometrados de expresiones idiomáticas y vocabulario académico avanzado.
         </p>
 
-        <ul class="feature-chips" aria-label="Reglas del juego">
-          <li class="chip">🎯 12 preguntas</li>
-          <li class="chip">⏱️ 15 segundos por pregunta</li>
-          <li class="chip">🔥 Contador de rachas</li>
+        <ul id="feature-chips" class="feature-chips" aria-label="Reglas del juego">
+          <li id="chip-questions" class="chip">🎯 12 preguntas</li>
+          <li id="chip-timer" class="chip">⏱️ 15 segundos por pregunta</li>
+          <li id="chip-streak" class="chip">🔥 Contador de rachas</li>
         </ul>
 
         <div class="mode-section">
-          <h2 class="section-label">Selecciona la dirección del reto</h2>
+          <h2 id="mode-section-label" class="section-label">Selecciona la dirección del reto</h2>
           <div class="mode-grid">
             <button type="button" class="mode-card mode-card--cyan" data-mode="en-to-es">
               <span class="mode-badge">EN → ES</span>
-              <span class="mode-title">Inglés a Español</span>
-              <span class="mode-desc">
+              <span id="mode-en-title" class="mode-title">Inglés a Español</span>
+              <span id="mode-en-desc" class="mode-desc">
                 Analiza idioms y términos académicos en inglés y elige su equivalente preciso en español.
               </span>
-              <span class="mode-cta">Comenzar reto →</span>
+              <span id="mode-en-cta" class="mode-cta">Comenzar reto →</span>
             </button>
 
             <button type="button" class="mode-card mode-card--violet" data-mode="es-to-en">
               <span class="mode-badge">ES → EN</span>
-              <span class="mode-title">Español a Inglés</span>
-              <span class="mode-desc">
+              <span id="mode-es-title" class="mode-title">Español a Inglés</span>
+              <span id="mode-es-desc" class="mode-desc">
                 Interpreta expresiones y vocabulario formal en español para seleccionar su versión exacta en inglés.
               </span>
-              <span class="mode-cta">Comenzar reto →</span>
+              <span id="mode-es-cta" class="mode-cta">Comenzar reto →</span>
             </button>
           </div>
         </div>
 
-        <p class="keyboard-hint">
-          Atajos de teclado: <kbd>1</kbd>–<kbd>4</kbd> para elegir opción · <kbd>Enter</kbd> para continuar
+        <p id="keyboard-hint" class="keyboard-hint">
+          <span id="kb-prefix">Atajos de teclado:</span> <kbd>1</kbd>–<kbd>4</kbd> <span id="kb-middle">para elegir opción ·</span> <kbd>Enter</kbd> <span id="kb-suffix">para continuar</span>
         </p>
       </div>
     </section>
@@ -97,11 +120,11 @@
         <div class="hud-group">
           <div id="hud-streak-box" class="hud-badge hud-badge--streak" aria-live="polite">
             <span aria-hidden="true">🔥</span>
-            <span>Racha: <strong id="hud-streak">0</strong></span>
+            <span><span id="hud-streak-label">Racha:</span> <strong id="hud-streak">0</strong></span>
           </div>
           <div class="hud-badge hud-badge--score" aria-live="polite">
             <span aria-hidden="true">⚡</span>
-            <span>Puntaje: <strong id="hud-score">0</strong></span>
+            <span><span id="hud-score-label">Puntaje:</span> <strong id="hud-score">0</strong></span>
           </div>
           <button
             type="button"
@@ -114,7 +137,8 @@
         </div>
       </header>
 
-      <div class="timer-wrap" role="timer" aria-live="off">
+      <div id="timer-wrap" class="timer-wrap" role="timer" aria-live="off">
+        <span id="timer-label" class="timer-label">Tiempo</span>
         <div class="timer-track" aria-hidden="true">
           <div id="timer-fill" class="timer-fill"></div>
         </div>
@@ -153,21 +177,21 @@
 
         <div class="results-grid">
           <div class="stat-card stat-card--cyan">
-            <span class="stat-label">Aciertos</span>
+            <span id="stat-label-accuracy" class="stat-label">Aciertos</span>
             <strong id="result-accuracy" class="stat-value">0 / 12</strong>
             <span id="result-percent" class="stat-sub">0% de precisión</span>
           </div>
 
           <div class="stat-card stat-card--violet">
-            <span class="stat-label">Puntaje final</span>
+            <span id="stat-label-score" class="stat-label">Puntaje final</span>
             <strong id="result-score" class="stat-value">0</strong>
-            <span class="stat-sub">Incluye bonus por racha</span>
+            <span id="stat-sub-score" class="stat-sub">Incluye bonus por racha</span>
           </div>
 
           <div class="stat-card stat-card--amber">
-            <span class="stat-label">Mejor racha</span>
+            <span id="stat-label-streak" class="stat-label">Mejor racha</span>
             <strong id="result-best-streak" class="stat-value">0</strong>
-            <span class="stat-sub">Respuestas seguidas</span>
+            <span id="stat-sub-streak" class="stat-sub">Respuestas seguidas</span>
           </div>
         </div>
 

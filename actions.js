@@ -5,6 +5,117 @@
   const BASE_POINTS = 100;
   const STREAK_BONUS = 20;
 
+  const UI_TEXT = {
+    es: {
+      topBarAria: "Barra superior",
+      langSwitchAria: "Selector de idioma",
+      soundOnLabel: "Sonido: ON",
+      soundOffLabel: "Sonido: OFF",
+      soundMuteAria: "Desactivar efectos de sonido",
+      soundUnmuteAria: "Activar efectos de sonido",
+      soundTitle: "Encender o apagar efectos de sonido",
+      heroBadge: "High School · Idioms & Vocabulario Académico",
+      heroSubtitle:
+        "Pon a prueba tu dominio bilingüe con 12 desafíos cronometrados de expresiones idiomáticas y vocabulario académico avanzado.",
+      rulesAria: "Reglas del juego",
+      chipQuestions: "🎯 12 preguntas",
+      chipTimer: "⏱️ 15 segundos por pregunta",
+      chipStreak: "🔥 Contador de rachas",
+      modeSectionLabel: "Selecciona la dirección del reto",
+      modeEnTitle: "Inglés a Español",
+      modeEnDesc:
+        "Analiza idioms y términos académicos en inglés y elige su equivalente preciso en español.",
+      modeEsTitle: "Español a Inglés",
+      modeEsDesc:
+        "Interpreta expresiones y vocabulario formal en español para seleccionar su versión exacta en inglés.",
+      modeCta: "Comenzar reto →",
+      kbPrefix: "Atajos de teclado:",
+      kbMiddle: "para elegir opción ·",
+      kbSuffix: "para continuar",
+      quizAria: "Arena de preguntas",
+      streakLabel: "Racha:",
+      scoreLabel: "Puntaje:",
+      abortTitle: "Volver al menú inicial",
+      timerLabel: "Tiempo",
+      timerAria: "Temporizador de pregunta",
+      optionsAria: "Opciones de respuesta",
+      catIdiom: "Idiom",
+      catVocab: "Vocabulario Académico",
+      hintToEs: "Traduce al español",
+      hintToEn: "Traduce al inglés",
+      nextQuestion: "Siguiente pregunta →",
+      seeFinalScore: "Ver puntaje final →",
+      correctFeedback: (pts) => `✓ ¡Correcto! +${pts} pts`,
+      wrongFeedback: (ans) => `✕ Incorrecto · Respuesta: ${ans}`,
+      timeoutFeedback: (ans) => `⏱️ ¡Tiempo agotado! · Respuesta: ${ans}`,
+      resultsHeading: "¡Arena completada!",
+      modePlayedEnToEs: "Modo jugado: Inglés → Español",
+      modePlayedEsToEn: "Modo jugado: Español → Inglés",
+      statAccuracy: "Aciertos",
+      statPercent: (pct) => `${pct}% de precisión`,
+      statScore: "Puntaje final",
+      statScoreSub: "Incluye bonus por racha",
+      statBestStreak: "Mejor racha",
+      statStreakSub: "Respuestas seguidas",
+      restartBtn: "↻ Reiniciar juego",
+      changeModeBtn: "⇄ Cambiar dirección"
+    },
+    en: {
+      topBarAria: "Top bar",
+      langSwitchAria: "Language selector",
+      soundOnLabel: "Sound: ON",
+      soundOffLabel: "Sound: OFF",
+      soundMuteAria: "Mute sound effects",
+      soundUnmuteAria: "Enable sound effects",
+      soundTitle: "Toggle sound effects on or off",
+      heroBadge: "High School · Idioms & Academic Vocabulary",
+      heroSubtitle:
+        "Test your bilingual mastery with 12 timed challenges featuring idiomatic expressions and advanced academic vocabulary.",
+      rulesAria: "Game rules",
+      chipQuestions: "🎯 12 questions",
+      chipTimer: "⏱️ 15 seconds per question",
+      chipStreak: "🔥 Streak counter",
+      modeSectionLabel: "Select challenge direction",
+      modeEnTitle: "English to Spanish",
+      modeEnDesc:
+        "Analyze English idioms and academic terms and choose their accurate Spanish equivalent.",
+      modeEsTitle: "Spanish to English",
+      modeEsDesc:
+        "Interpret Spanish expressions and formal vocabulary to pick their exact English counterpart.",
+      modeCta: "Start challenge →",
+      kbPrefix: "Keyboard shortcuts:",
+      kbMiddle: "to select an option ·",
+      kbSuffix: "to continue",
+      quizAria: "Quiz arena",
+      streakLabel: "Streak:",
+      scoreLabel: "Score:",
+      abortTitle: "Return to start menu",
+      timerLabel: "Time",
+      timerAria: "Question timer",
+      optionsAria: "Answer options",
+      catIdiom: "Idiom",
+      catVocab: "Academic Vocabulary",
+      hintToEs: "Translate to Spanish",
+      hintToEn: "Translate to English",
+      nextQuestion: "Next question →",
+      seeFinalScore: "See final score →",
+      correctFeedback: (pts) => `✓ Correct! +${pts} pts`,
+      wrongFeedback: (ans) => `✕ Incorrect · Answer: ${ans}`,
+      timeoutFeedback: (ans) => `⏱️ Time's up! · Answer: ${ans}`,
+      resultsHeading: "Arena Complete!",
+      modePlayedEnToEs: "Mode played: English → Spanish",
+      modePlayedEsToEn: "Mode played: Spanish → English",
+      statAccuracy: "Accuracy",
+      statPercent: (pct) => `${pct}% accuracy`,
+      statScore: "Final Score",
+      statScoreSub: "Includes streak bonus",
+      statBestStreak: "Best Streak",
+      statStreakSub: "Consecutive answers",
+      restartBtn: "↻ Play again",
+      changeModeBtn: "⇄ Switch direction"
+    }
+  };
+
   /**
    * 12 curated High School questions:
    * 6 idioms + 6 advanced academic vocabulary items,
@@ -24,7 +135,8 @@
           "Dar en el clavo"
         ],
         correct: "Romper el hielo",
-        explanation: "\"Break the ice\" significa iniciar una conversación o aliviar la tensión inicial en un grupo."
+        explanation: "\"Break the ice\" significa iniciar una conversación o aliviar la tensión inicial en un grupo.",
+        explanationEn: "\"Break the ice\" means starting a conversation or easing initial tension in a group."
       },
       esToEn: {
         prompt: "Romper el hielo",
@@ -36,7 +148,8 @@
           "Miss the boat"
         ],
         correct: "Break the ice",
-        explanation: "\"Break the ice\" es el idiom exacto para describir cómo se supera la timidez o tensión inicial."
+        explanation: "\"Break the ice\" es el idiom exacto para describir cómo se supera la timidez o tensión inicial.",
+        explanationEn: "\"Break the ice\" is the exact idiom for overcoming initial awkwardness or tension."
       }
     },
     {
@@ -52,7 +165,8 @@
           "Llover sobre mojado"
         ],
         correct: "Dar en el clavo",
-        explanation: "\"Hit the nail on the head\" equivale a acertar exactamente con el punto clave o la solución."
+        explanation: "\"Hit the nail on the head\" equivale a acertar exactamente con el punto clave o la solución.",
+        explanationEn: "\"Hit the nail on the head\" means identifying the exact key point or solution."
       },
       esToEn: {
         prompt: "Dar en el clavo",
@@ -64,7 +178,8 @@
           "Cut corners"
         ],
         correct: "Hit the nail on the head",
-        explanation: "\"Hit the nail on the head\" expresa acertar con total precisión en una observación o diagnóstico."
+        explanation: "\"Hit the nail on the head\" expresa acertar con total precisión en una observación o diagnóstico.",
+        explanationEn: "\"Hit the nail on the head\" expresses being completely accurate about an observation or diagnosis."
       }
     },
     {
@@ -80,7 +195,8 @@
           "A primera vista"
         ],
         correct: "Muy rara vez",
-        explanation: "\"Once in a blue moon\" describe algo que ocurre muy de vez en cuando o casi nunca."
+        explanation: "\"Once in a blue moon\" describe algo que ocurre muy de vez en cuando o casi nunca.",
+        explanationEn: "\"Once in a blue moon\" describes something that happens very rarely or almost never."
       },
       esToEn: {
         prompt: "Muy rara vez (de pascuas a ramos)",
@@ -92,7 +208,8 @@
           "On the same page"
         ],
         correct: "Once in a blue moon",
-        explanation: "\"Once in a blue moon\" es la expresión idiomática estándar para eventos muy poco frecuentes."
+        explanation: "\"Once in a blue moon\" es la expresión idiomática estándar para eventos muy poco frecuentes.",
+        explanationEn: "\"Once in a blue moon\" is the standard idiom for very infrequent events."
       }
     },
     {
@@ -108,7 +225,8 @@
           "Perder la paciencia rápido"
         ],
         correct: "Trasnochar estudiando o trabajando",
-        explanation: "\"Burn the midnight oil\" alude a quedarse despierto hasta tarde estudiando o trabajando con esfuerzo."
+        explanation: "\"Burn the midnight oil\" alude a quedarse despierto hasta tarde estudiando o trabajando con esfuerzo.",
+        explanationEn: "\"Burn the midnight oil\" refers to staying up late at night studying or working hard."
       },
       esToEn: {
         prompt: "Trasnochar trabajando o estudiando",
@@ -120,7 +238,8 @@
           "Pull someone's leg"
         ],
         correct: "Burn the midnight oil",
-        explanation: "\"Burn the midnight oil\" viene de usar lámparas de aceite hasta medianoche para seguir trabajando."
+        explanation: "\"Burn the midnight oil\" viene de usar lámparas de aceite hasta medianoche para seguir trabajando.",
+        explanationEn: "\"Burn the midnight oil\" originates from burning oil lamps late into the night to keep working."
       }
     },
     {
@@ -136,7 +255,8 @@
           "Cambiar de opinión repentinamente"
         ],
         correct: "Afrontar una situación difícil con valentía",
-        explanation: "\"Bite the bullet\" significa armarse de valor y enfrentar algo inevitable o incómodo."
+        explanation: "\"Bite the bullet\" significa armarse de valor y enfrentar algo inevitable o incómodo.",
+        explanationEn: "\"Bite the bullet\" means summoning courage to face something difficult or unavoidable."
       },
       esToEn: {
         prompt: "Hacer de tripas corazón / Afrontar lo difícil",
@@ -148,7 +268,8 @@
           "Break a leg"
         ],
         correct: "Bite the bullet",
-        explanation: "\"Bite the bullet\" transmite aceptar y encarar con entereza una tarea difícil o desagradable."
+        explanation: "\"Bite the bullet\" transmite aceptar y encarar con entereza una tarea difícil o desagradable.",
+        explanationEn: "\"Bite the bullet\" conveys accepting and facing an unpleasant or tough task with resolve."
       }
     },
     {
@@ -164,7 +285,8 @@
           "Nadie asumió la responsabilidad"
         ],
         correct: "Ahora te toca actuar o decidir",
-        explanation: "\"The ball is in your court\" indica que el siguiente paso o decisión depende de la otra persona."
+        explanation: "\"The ball is in your court\" indica que el siguiente paso o decisión depende de la otra persona.",
+        explanationEn: "\"The ball is in your court\" means the next move or decision is up to the other person."
       },
       esToEn: {
         prompt: "La pelota está en tu tejado (es tu turno)",
@@ -176,7 +298,8 @@
           "Hit the sack"
         ],
         correct: "The ball is in your court",
-        explanation: "\"The ball is in your court\" proviene del tenis y señala quién debe responder o tomar la iniciativa."
+        explanation: "\"The ball is in your court\" proviene del tenis y señala quién debe responder o tomar la iniciativa.",
+        explanationEn: "\"The ball is in your court\" comes from tennis and indicates whose turn it is to respond or act."
       }
     },
     {
@@ -192,7 +315,8 @@
           "Contradictorio / Opuesto"
         ],
         correct: "Omnipresente / Ubicuo",
-        explanation: "\"Ubiquitous\" describe algo que parece estar presente en todas partes al mismo tiempo."
+        explanation: "\"Ubiquitous\" describe algo que parece estar presente en todas partes al mismo tiempo.",
+        explanationEn: "\"Ubiquitous\" describes something that seems to be present everywhere at the same time."
       },
       esToEn: {
         prompt: "Omnipresente / Ubicuo",
@@ -204,7 +328,8 @@
           "Redundant"
         ],
         correct: "Ubiquitous",
-        explanation: "\"Ubiquitous\" es el adjetivo académico preciso para algo presente en todo lugar simultáneamente."
+        explanation: "\"Ubiquitous\" es el adjetivo académico preciso para algo presente en todo lugar simultáneamente.",
+        explanationEn: "\"Ubiquitous\" is the precise academic adjective for something present everywhere simultaneously."
       }
     },
     {
@@ -220,7 +345,8 @@
           "Indispensable / Esencial"
         ],
         correct: "Efímero / De corta duración",
-        explanation: "\"Ephemeral\" se refiere a aquello que dura muy poco tiempo y desaparece pronto."
+        explanation: "\"Ephemeral\" se refiere a aquello que dura muy poco tiempo y desaparece pronto.",
+        explanationEn: "\"Ephemeral\" refers to things that last for a very short time before fading away."
       },
       esToEn: {
         prompt: "Efímero / Pasajero",
@@ -232,7 +358,8 @@
           "Plausible"
         ],
         correct: "Ephemeral",
-        explanation: "\"Ephemeral\" describe fenómenos breves o transitorios en ensayos literarios y científicos."
+        explanation: "\"Ephemeral\" describe fenómenos breves o transitorios en ensayos literarios y científicos.",
+        explanationEn: "\"Ephemeral\" describes brief or short-lived phenomena in literary and scientific essays."
       }
     },
     {
@@ -248,7 +375,8 @@
           "Aplazar / Postergar"
         ],
         correct: "Mitigar / Atenuar",
-        explanation: "\"Mitigate\" significa hacer que algo dañino, severo o doloroso sea menos intenso."
+        explanation: "\"Mitigate\" significa hacer que algo dañino, severo o doloroso sea menos intenso.",
+        explanationEn: "\"Mitigate\" means making something harmful, severe, or painful less intense."
       },
       esToEn: {
         prompt: "Mitigar / Atenuar",
@@ -260,7 +388,8 @@
           "Speculate"
         ],
         correct: "Mitigate",
-        explanation: "\"Mitigate\" significa reducir la gravedad o el impacto negativo de un problema."
+        explanation: "\"Mitigate\" significa reducir la gravedad o el impacto negativo de un problema.",
+        explanationEn: "\"Mitigate\" means reducing the severity or negative impact of a problem."
       }
     },
     {
@@ -276,7 +405,8 @@
           "Exagerar / Amplificar"
         ],
         correct: "Corroborar / Confirmar con pruebas",
-        explanation: "\"Corroborate\" es respaldar o confirmar una afirmación mediante evidencia independiente."
+        explanation: "\"Corroborate\" es respaldar o confirmar una afirmación mediante evidencia independiente.",
+        explanationEn: "\"Corroborate\" means supporting or confirming a claim with independent evidence."
       },
       esToEn: {
         prompt: "Corroborar / Confirmar con evidencia",
@@ -288,7 +418,8 @@
           "Undermine"
         ],
         correct: "Corroborate",
-        explanation: "\"Corroborate\" es el verbo académico formal para validar una hipótesis o testimonio con datos."
+        explanation: "\"Corroborate\" es el verbo académico formal para validar una hipótesis o testimonio con datos.",
+        explanationEn: "\"Corroborate\" is the formal academic verb for validating a hypothesis or account with data."
       }
     },
     {
@@ -304,7 +435,8 @@
           "Sincrónico / Simultáneo"
         ],
         correct: "Ambiguo / Con múltiples interpretaciones",
-        explanation: "\"Ambiguous\" indica falta de claridad porque una frase o dato puede entenderse de varias formas."
+        explanation: "\"Ambiguous\" indica falta de claridad porque una frase o dato puede entenderse de varias formas.",
+        explanationEn: "\"Ambiguous\" indicates a lack of clarity because a phrase or statement can be interpreted in multiple ways."
       },
       esToEn: {
         prompt: "Ambiguo / Poco claro",
@@ -316,7 +448,8 @@
           "Empirical"
         ],
         correct: "Ambiguous",
-        explanation: "\"Ambiguous\" señala que un enunciado admite más de una interpretación posible."
+        explanation: "\"Ambiguous\" señala que un enunciado admite más de una interpretación posible.",
+        explanationEn: "\"Ambiguous\" signals that a statement allows more than one possible interpretation."
       }
     },
     {
@@ -332,7 +465,8 @@
           "Arbitrario / Caprichoso"
         ],
         correct: "Pragmático / Práctico y realista",
-        explanation: "\"Pragmatic\" describe un enfoque centrado en resultados reales y viables más que en teorías abstractas."
+        explanation: "\"Pragmatic\" describe un enfoque centrado en resultados reales y viables más que en teorías abstractas.",
+        explanationEn: "\"Pragmatic\" describes an approach focused on realistic, practical results rather than abstract theories."
       },
       esToEn: {
         prompt: "Pragmático / Realista y práctico",
@@ -344,7 +478,8 @@
           "Volatile"
         ],
         correct: "Pragmatic",
-        explanation: "\"Pragmatic\" califica decisiones basadas en la utilidad práctica y la viabilidad concreta."
+        explanation: "\"Pragmatic\" califica decisiones basadas en la utilidad práctica y la viabilidad concreta.",
+        explanationEn: "\"Pragmatic\" describes decisions grounded in practical usefulness and real-world feasibility."
       }
     }
   ];
@@ -360,6 +495,7 @@
 
   function createGameState() {
     return {
+      uiLang: "es",
       mode: "en-to-es",
       deck: [],
       currentIndex: 0,
@@ -368,6 +504,7 @@
       streak: 0,
       bestStreak: 0,
       isLocked: false,
+      lastOutcome: null,
       soundEnabled: true,
       timerId: null,
       deadline: 0
@@ -378,34 +515,48 @@
     return mode === "es-to-en" ? question.esToEn : question.enToEs;
   }
 
-  function getPerformanceTier(correctCount, total) {
+  function getExplanation(payload, uiLang) {
+    return uiLang === "en" && payload.explanationEn ? payload.explanationEn : payload.explanation;
+  }
+
+  function getPerformanceTier(correctCount, total, uiLang = "es") {
     const ratio = total > 0 ? correctCount / total : 0;
+    const isEn = uiLang === "en";
     if (ratio >= 0.9) {
       return {
-        tier: "Maestro Bilingüe 🏆",
-        message: "Dominio sobresaliente de idioms y vocabulario académico en ambos idiomas."
+        tier: isEn ? "Bilingual Master 🏆" : "Maestro Bilingüe 🏆",
+        message: isEn
+          ? "Outstanding command of idioms and academic vocabulary across both languages."
+          : "Dominio sobresaliente de idioms y vocabulario académico en ambos idiomas."
       };
     }
     if (ratio >= 0.7) {
       return {
-        tier: "Estratega Avanzado ⚡",
-        message: "Gran nivel bilingüe. Un poco más de práctica con las expresiones más sutiles y alcanzarás la cima."
+        tier: isEn ? "Advanced Strategist ⚡" : "Estratega Avanzado ⚡",
+        message: isEn
+          ? "Strong bilingual proficiency. A little more practice with nuanced idioms will take you to the top."
+          : "Gran nivel bilingüe. Un poco más de práctica con las expresiones más sutiles y alcanzarás la cima."
       };
     }
     if (ratio >= 0.5) {
       return {
-        tier: "Competidor en Ascenso 🚀",
-        message: "Buen punto de partida. Repasa las explicaciones de cada turno para fortalecer tus rachas."
+        tier: isEn ? "Rising Contender 🚀" : "Competidor en Ascenso 🚀",
+        message: isEn
+          ? "Solid starting point. Review each round's explanation to build longer streaks."
+          : "Buen punto de partida. Repasa las explicaciones de cada turno para fortalecer tus rachas."
       };
     }
     return {
-      tier: "Explorador Bilingüe 🌱",
-      message: "Cada intento suma vocabulario nuevo. ¡Vuelve a intentarlo para superar tu marca!"
+      tier: isEn ? "Bilingual Explorer 🌱" : "Explorador Bilingüe 🌱",
+      message: isEn
+        ? "Every round builds new vocabulary. Try again to beat your personal best!"
+        : "Cada intento suma vocabulario nuevo. ¡Vuelve a intentarlo para superar tu marca!"
     };
   }
 
   // Expose testable helpers when running in non-DOM test environments (e.g., jsc)
   const exportedApi = {
+    UI_TEXT,
     QUESTIONS,
     QUESTION_DURATION_MS,
     BASE_POINTS,
@@ -413,6 +564,7 @@
     shuffleArray,
     createGameState,
     getQuestionPayload,
+    getExplanation,
     getPerformanceTier
   };
 
@@ -427,18 +579,41 @@
   const state = createGameState();
 
   const els = {
+    topBar: document.getElementById("top-bar"),
+    langSwitch: document.getElementById("lang-switch"),
+    langButtons: document.querySelectorAll(".lang-btn"),
     startScreen: document.getElementById("start-screen"),
     quizScreen: document.getElementById("quiz-screen"),
     resultsScreen: document.getElementById("results-screen"),
+    heroBadge: document.getElementById("hero-badge"),
+    heroSubtitle: document.getElementById("hero-subtitle"),
+    featureChips: document.getElementById("feature-chips"),
+    chipQuestions: document.getElementById("chip-questions"),
+    chipTimer: document.getElementById("chip-timer"),
+    chipStreak: document.getElementById("chip-streak"),
+    modeSectionLabel: document.getElementById("mode-section-label"),
+    modeEnTitle: document.getElementById("mode-en-title"),
+    modeEnDesc: document.getElementById("mode-en-desc"),
+    modeEnCta: document.getElementById("mode-en-cta"),
+    modeEsTitle: document.getElementById("mode-es-title"),
+    modeEsDesc: document.getElementById("mode-es-desc"),
+    modeEsCta: document.getElementById("mode-es-cta"),
+    kbPrefix: document.getElementById("kb-prefix"),
+    kbMiddle: document.getElementById("kb-middle"),
+    kbSuffix: document.getElementById("kb-suffix"),
     modeButtons: document.querySelectorAll(".mode-card"),
     hudMode: document.getElementById("hud-mode"),
     hudProgress: document.getElementById("hud-progress"),
     hudStreakBox: document.getElementById("hud-streak-box"),
+    hudStreakLabel: document.getElementById("hud-streak-label"),
     hudStreak: document.getElementById("hud-streak"),
+    hudScoreLabel: document.getElementById("hud-score-label"),
     hudScore: document.getElementById("hud-score"),
     soundToggle: document.getElementById("sound-toggle"),
     soundLabel: document.getElementById("sound-label"),
     abortBtn: document.getElementById("abort-btn"),
+    timerWrap: document.getElementById("timer-wrap"),
+    timerLabel: document.getElementById("timer-label"),
     timerFill: document.getElementById("timer-fill"),
     timerText: document.getElementById("timer-text"),
     questionCategory: document.getElementById("question-category"),
@@ -450,12 +625,18 @@
     feedbackTitle: document.getElementById("feedback-title"),
     feedbackExplanation: document.getElementById("feedback-explanation"),
     nextBtn: document.getElementById("next-btn"),
+    resultsHeading: document.getElementById("results-heading"),
     resultTier: document.getElementById("result-tier"),
     resultMode: document.getElementById("result-mode"),
+    statLabelAccuracy: document.getElementById("stat-label-accuracy"),
     resultAccuracy: document.getElementById("result-accuracy"),
     resultPercent: document.getElementById("result-percent"),
+    statLabelScore: document.getElementById("stat-label-score"),
     resultScore: document.getElementById("result-score"),
+    statSubScore: document.getElementById("stat-sub-score"),
+    statLabelStreak: document.getElementById("stat-label-streak"),
     resultBestStreak: document.getElementById("result-best-streak"),
+    statSubStreak: document.getElementById("stat-sub-streak"),
     resultMessage: document.getElementById("result-message"),
     restartSameBtn: document.getElementById("restart-same-btn"),
     changeModeBtn: document.getElementById("change-mode-btn")
@@ -504,7 +685,6 @@
       if (!ctx) return;
 
       if (type === "correct") {
-        // Dynamic pitch scales up gently with active streak
         const streakLift = Math.min(Math.max(streakLevel - 1, 0), 6) * 28;
         scheduleNote(ctx, {
           freq: 523.25 + streakLift,
@@ -546,7 +726,6 @@
       }
 
       if (type === "timeout") {
-        // Distinct 3-pulse urgent clock-out tone
         scheduleNote(ctx, {
           freq: 660,
           endFreq: 620,
@@ -575,7 +754,6 @@
       }
 
       if (type === "victory") {
-        // Celebratory C-major arpeggio fanfare
         const notes = [
           { freq: 523.25, startOffset: 0, duration: 0.12 },
           { freq: 659.25, startOffset: 0.1, duration: 0.12 },
@@ -614,6 +792,123 @@
       screen.hidden = !isTarget;
       screen.classList.toggle("is-active", isTarget);
     });
+  }
+
+  function syncSoundButtonUI() {
+    const t = UI_TEXT[state.uiLang];
+    els.soundToggle.setAttribute("aria-pressed", String(state.soundEnabled));
+    els.soundToggle.setAttribute("aria-label", state.soundEnabled ? t.soundMuteAria : t.soundUnmuteAria);
+    els.soundToggle.title = t.soundTitle;
+    els.soundToggle.classList.toggle("is-muted", !state.soundEnabled);
+    if (els.soundLabel) {
+      els.soundLabel.textContent = state.soundEnabled ? t.soundOnLabel : t.soundOffLabel;
+    }
+  }
+
+  function syncQuestionTextUI() {
+    if (!state.deck.length || state.currentIndex >= state.deck.length) return;
+    const t = UI_TEXT[state.uiLang];
+    const item = state.deck[state.currentIndex];
+    const payload = getQuestionPayload(item, state.mode);
+
+    els.questionCategory.textContent = item.category === "Idiom" ? t.catIdiom : t.catVocab;
+    els.questionCategory.classList.toggle("is-vocab", item.category !== "Idiom");
+    els.questionDirectionHint.textContent = state.mode === "es-to-en" ? t.hintToEn : t.hintToEs;
+
+    const isLast = state.currentIndex === state.deck.length - 1;
+    els.nextBtn.textContent = isLast ? t.seeFinalScore : t.nextQuestion;
+
+    if (state.isLocked && state.lastOutcome) {
+      let titleText = "";
+      if (state.lastOutcome.status === "correct") {
+        titleText = t.correctFeedback(state.lastOutcome.earned);
+      } else if (state.lastOutcome.status === "timeout") {
+        titleText = t.timeoutFeedback(state.lastOutcome.correct);
+      } else {
+        titleText = t.wrongFeedback(state.lastOutcome.correct);
+      }
+      els.feedbackTitle.textContent = titleText;
+      els.feedbackExplanation.textContent = getExplanation(payload, state.uiLang);
+    }
+  }
+
+  function syncResultsTextUI() {
+    if (!state.deck.length) return;
+    const t = UI_TEXT[state.uiLang];
+    const total = state.deck.length;
+    const percent = Math.round((state.correctCount / total) * 100);
+    const summary = getPerformanceTier(state.correctCount, total, state.uiLang);
+
+    els.resultsHeading.textContent = t.resultsHeading;
+    els.resultTier.textContent = summary.tier;
+    els.resultMode.textContent = state.mode === "es-to-en" ? t.modePlayedEsToEn : t.modePlayedEnToEs;
+    els.statLabelAccuracy.textContent = t.statAccuracy;
+    els.resultAccuracy.textContent = `${state.correctCount} / ${total}`;
+    els.resultPercent.textContent = t.statPercent(percent);
+    els.statLabelScore.textContent = t.statScore;
+    els.resultScore.textContent = String(state.score);
+    els.statSubScore.textContent = t.statScoreSub;
+    els.statLabelStreak.textContent = t.statBestStreak;
+    els.resultBestStreak.textContent = String(state.bestStreak);
+    els.statSubStreak.textContent = t.statStreakSub;
+    els.resultMessage.textContent = summary.message;
+    els.restartSameBtn.textContent = t.restartBtn;
+    els.changeModeBtn.textContent = t.changeModeBtn;
+  }
+
+  function translateUI() {
+    const t = UI_TEXT[state.uiLang];
+    document.documentElement.lang = state.uiLang;
+
+    els.langButtons.forEach((btn) => {
+      const isSelected = btn.dataset.lang === state.uiLang;
+      btn.classList.toggle("is-active", isSelected);
+      btn.setAttribute("aria-pressed", String(isSelected));
+    });
+
+    if (els.topBar) els.topBar.setAttribute("aria-label", t.topBarAria);
+    if (els.langSwitch) els.langSwitch.setAttribute("aria-label", t.langSwitchAria);
+    syncSoundButtonUI();
+
+    // Start menu
+    els.heroBadge.textContent = t.heroBadge;
+    els.heroSubtitle.textContent = t.heroSubtitle;
+    els.featureChips.setAttribute("aria-label", t.rulesAria);
+    els.chipQuestions.textContent = t.chipQuestions;
+    els.chipTimer.textContent = t.chipTimer;
+    els.chipStreak.textContent = t.chipStreak;
+    els.modeSectionLabel.textContent = t.modeSectionLabel;
+    els.modeEnTitle.textContent = t.modeEnTitle;
+    els.modeEnDesc.textContent = t.modeEnDesc;
+    els.modeEnCta.textContent = t.modeCta;
+    els.modeEsTitle.textContent = t.modeEsTitle;
+    els.modeEsDesc.textContent = t.modeEsDesc;
+    els.modeEsCta.textContent = t.modeCta;
+    els.kbPrefix.textContent = t.kbPrefix;
+    els.kbMiddle.textContent = t.kbMiddle;
+    els.kbSuffix.textContent = t.kbSuffix;
+
+    // Quiz HUD & timer
+    els.quizScreen.setAttribute("aria-label", t.quizAria);
+    els.hudStreakLabel.textContent = t.streakLabel;
+    els.hudScoreLabel.textContent = t.scoreLabel;
+    els.abortBtn.title = t.abortTitle;
+    els.abortBtn.setAttribute("aria-label", t.abortTitle);
+    els.timerWrap.setAttribute("aria-label", t.timerAria);
+    els.timerLabel.textContent = t.timerLabel;
+    els.optionsGrid.setAttribute("aria-label", t.optionsAria);
+
+    // Preserve active question/feedback/results without altering progress
+    syncQuestionTextUI();
+    if (!els.resultsScreen.hidden) {
+      syncResultsTextUI();
+    }
+  }
+
+  function setUiLanguage(lang) {
+    if (lang !== "es" && lang !== "en") return;
+    state.uiLang = lang;
+    translateUI();
   }
 
   function stopTimer() {
@@ -673,16 +968,12 @@
 
   function renderQuestion() {
     state.isLocked = false;
+    state.lastOutcome = null;
     const item = state.deck[state.currentIndex];
     const payload = getQuestionPayload(item, state.mode);
     const shuffledOptions = shuffleArray(payload.options);
 
     updateHud();
-
-    els.questionCategory.textContent = item.category;
-    els.questionCategory.classList.toggle("is-vocab", item.category !== "Idiom");
-    els.questionDirectionHint.textContent =
-      state.mode === "es-to-en" ? "Traduce al inglés" : "Traduce al español";
 
     els.questionPrompt.textContent = payload.prompt;
     els.questionContext.textContent = payload.context;
@@ -710,9 +1001,7 @@
       els.optionsGrid.appendChild(btn);
     });
 
-    const isLast = state.currentIndex === state.deck.length - 1;
-    els.nextBtn.textContent = isLast ? "Ver puntaje final →" : "Siguiente pregunta →";
-
+    syncQuestionTextUI();
     startTimer();
   }
 
@@ -743,9 +1032,11 @@
     state.isLocked = true;
     stopTimer();
 
+    const t = UI_TEXT[state.uiLang];
     const item = state.deck[state.currentIndex];
     const payload = getQuestionPayload(item, state.mode);
     const isCorrect = selectedText === payload.correct;
+    const explanation = getExplanation(payload, state.uiLang);
 
     revealOptions(payload.correct, chosenBtn);
 
@@ -755,22 +1046,16 @@
       state.bestStreak = Math.max(state.bestStreak, state.streak);
       const earned = BASE_POINTS + (state.streak - 1) * STREAK_BONUS;
       state.score += earned;
+      state.lastOutcome = { status: "correct", earned, correct: payload.correct };
       updateHud();
       playTone("correct", state.streak);
-      showFeedback(
-        true,
-        `✓ ¡Correcto! +${earned} pts`,
-        payload.explanation
-      );
+      showFeedback(true, t.correctFeedback(earned), explanation);
     } else {
       state.streak = 0;
+      state.lastOutcome = { status: "wrong", earned: 0, correct: payload.correct };
       updateHud();
       playTone("wrong");
-      showFeedback(
-        false,
-        `✕ Incorrecto · Respuesta: ${payload.correct}`,
-        payload.explanation
-      );
+      showFeedback(false, t.wrongFeedback(payload.correct), explanation);
     }
   }
 
@@ -779,36 +1064,21 @@
     state.isLocked = true;
     state.streak = 0;
 
+    const t = UI_TEXT[state.uiLang];
     const item = state.deck[state.currentIndex];
     const payload = getQuestionPayload(item, state.mode);
+    state.lastOutcome = { status: "timeout", earned: 0, correct: payload.correct };
 
     revealOptions(payload.correct, null);
     updateHud();
     playTone("timeout");
-    showFeedback(
-      false,
-      `⏱️ ¡Tiempo agotado! · Respuesta: ${payload.correct}`,
-      payload.explanation
-    );
+    showFeedback(false, t.timeoutFeedback(payload.correct), getExplanation(payload, state.uiLang));
   }
 
   function renderResults() {
     stopTimer();
     const total = state.deck.length;
-    const percent = Math.round((state.correctCount / total) * 100);
-    const summary = getPerformanceTier(state.correctCount, total);
-
-    els.resultTier.textContent = summary.tier;
-    els.resultMode.textContent =
-      state.mode === "es-to-en"
-        ? "Modo jugado: Español → Inglés"
-        : "Modo jugado: Inglés → Español";
-    els.resultAccuracy.textContent = `${state.correctCount} / ${total}`;
-    els.resultPercent.textContent = `${percent}% de precisión`;
-    els.resultScore.textContent = String(state.score);
-    els.resultBestStreak.textContent = String(state.bestStreak);
-    els.resultMessage.textContent = summary.message;
-
+    syncResultsTextUI();
     showScreen(els.resultsScreen);
     playTone(state.correctCount >= Math.ceil(total / 2) ? "victory" : "finish");
   }
@@ -833,6 +1103,7 @@
     state.streak = 0;
     state.bestStreak = 0;
     state.isLocked = false;
+    state.lastOutcome = null;
 
     showScreen(els.quizScreen);
     renderQuestion();
@@ -841,10 +1112,17 @@
   function returnToMenu() {
     stopTimer();
     state.isLocked = false;
+    state.lastOutcome = null;
     showScreen(els.startScreen);
   }
 
   // Event listeners
+  els.langButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setUiLanguage(btn.dataset.lang);
+    });
+  });
+
   els.modeButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       startGame(btn.dataset.mode);
@@ -858,15 +1136,7 @@
 
   els.soundToggle.addEventListener("click", () => {
     state.soundEnabled = !state.soundEnabled;
-    els.soundToggle.setAttribute("aria-pressed", String(state.soundEnabled));
-    els.soundToggle.setAttribute(
-      "aria-label",
-      state.soundEnabled ? "Desactivar efectos de sonido" : "Activar efectos de sonido"
-    );
-    els.soundToggle.classList.toggle("is-muted", !state.soundEnabled);
-    if (els.soundLabel) {
-      els.soundLabel.textContent = state.soundEnabled ? "Sonido: ON" : "Sonido: OFF";
-    }
+    syncSoundButtonUI();
     if (state.soundEnabled) {
       playTone("toggleOn");
     }
@@ -890,4 +1160,7 @@
       nextQuestion();
     }
   });
+
+  // Initialize UI strings cleanly
+  translateUI();
 })();
